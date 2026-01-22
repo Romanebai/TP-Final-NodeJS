@@ -2,12 +2,7 @@ const { Course, Category } = require('../models/index');
 
 const categoryService = {
     getAll: async() => {
-        const category = await Category.findAll({
-            include: [{
-                model: Course,
-                as: 'courses'
-            }]
-        });
+        const category = await Category.findAll();
         return category;
     },
 

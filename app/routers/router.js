@@ -42,7 +42,7 @@ router.delete('/categories/:id', authMiddleware, categoryController.deleteCatego
 
 //STATS
 router.get('/stats/courses', authMiddleware, courseController.statsCourses);//Nb cours par catégorie (admin only)
-//router.get('/stats/users', userController.statsUsers);//Nb utilisateur par rôle (admin )
+router.get('/stats/users', authMiddleware, userController.statsUsers);//Nb utilisateur par rôle (admin )
 
 module.exports = router;
 

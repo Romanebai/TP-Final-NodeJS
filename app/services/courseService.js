@@ -95,25 +95,28 @@ const courseService = {
     },
 
     getStats: async () => {
-    const totalCourses = await sequelize.query(
-        `SELECT COUNT(*) as total FROM courses`,
-        { type: QueryTypes.SELECT }
-        );
-
-        const coursesByCategory = await sequelize.query(
-        `
-        SELECT category, COUNT(*) as count
-        FROM courses
-        GROUP BY category
-        ORDER BY count DESC
-        `,
-        { type: QueryTypes.SELECT }
-        );
+        
+        const totalCourses = await Course.count();
+        const coursesByCategory = await Course.findAll({
+            attributes: [
+                [col('category.name'), 'categoryName'],
+                [fn('COUNT', col('Course.id')), 'count']
+            ],
+            include: [
+            {
+                model: Category,
+                as: 'category',
+                attributes: []
+            }
+            ],
+            group: ['category.id', 'category.name'],
+            raw: true
+        });
 
         return {
-        totalCourses: totalCourses[0].total,
-        coursesByCategory,
-        }
+            totalCourses,
+            coursesByCategory
+        };
     }
 };
 

@@ -13,7 +13,7 @@ const connectDB = async () => {
 
         require('./app/models/index');
 
-        await sequelize.sync({ alter: true });
+        await sequelize.sync();
         console.log('All models were synchronized successfully.');
     } catch (error) {
         console.error('Unable to connect to the database:', error);
